@@ -2,11 +2,12 @@ import React, { useRef, useState, useEffect, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Sparkles, AdaptiveDpr } from "@react-three/drei";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
-import { Mail, ExternalLink, Cloud, Shield, Terminal, Database, MapPin } from "lucide-react";
+import { Mail, Download, ExternalLink, Cloud, Shield, Terminal, Database, MapPin } from "lucide-react";
 import './App.css';
 
-// Only keep cert1.jpg in your src/ folder (Chandra's NPTEL certificate)
+// Both files loaded directly from your src/ folder
 import cert1 from './cert1.jpg';
+import resumePdf from './resume.pdf';
 
 // --- BUILT-IN CLOUD ENGINEER AVATAR (No image file required) ---
 const CloudAvatar = () => (
@@ -388,7 +389,7 @@ function App() {
               Learning how modern applications are deployed, hosted, and managed on the cloud.
             </p>
             <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', marginTop: '50px', flexWrap: 'wrap' }}>
-              <ThemedButton href="#projects" icon={Cloud} newTab={false}>View Projects</ThemedButton>
+              <ThemedButton href={resumePdf} icon={Download}>View CV</ThemedButton>
               <ThemedButton href={gmailComposeUrl} icon={Mail}>Contact Me</ThemedButton>
             </div>
           </div>
