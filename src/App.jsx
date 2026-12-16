@@ -2,20 +2,18 @@ import React, { useRef, useState, useEffect, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Sparkles, AdaptiveDpr } from "@react-three/drei";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
-import { Mail, Linkedin, Download, ExternalLink, Terminal, Code, Database, Cpu, Github, MapPin, Phone, Trophy, BookOpen } from "lucide-react";
+import { Mail, ExternalLink, Terminal, Code, Database, Cpu, MapPin } from "lucide-react";
 import './App.css';
 
-// Assets (Ensure these exist in your src folder or update paths)
+// Assets (Replace me.jpg and cert1.jpg in your GitHub src/ folder with Chandra's photo and NPTEL certificate)
 import me from './me.jpg'; 
 import cert1 from './cert1.jpg'; 
-import cert2 from './cert2.jpg'; 
-import cert3 from './cert3.jpg';
 
 // --- COMPONENTS ---
 
 const Navbar = () => (
   <nav className="navbar">
-    <div className="logo">JASHAN.DEV</div>
+    <div className="logo">CHANDRA.DEV</div>
     <div className="nav-links">
       <a href="#about" className="nav-item">About</a>
       <a href="#skills" className="nav-item">Skills</a>
@@ -130,7 +128,6 @@ const Rope = ({ onPull, theme }) => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     
-    // Initial Size
     let width = 100;
     let height = window.innerHeight;
     canvas.width = width;
@@ -147,8 +144,6 @@ const Rope = ({ onPull, theme }) => {
     let isDragging = false;
     let startX = 50; let startY = 0; 
     
-    // DYNAMIC LENGTH LOGIC
-    // Desktop = 150px. Mobile (<768px) = 300px to clear navbar.
     const getRestLength = () => window.innerWidth < 768 ? 300 : 150;
     
     let endX = 50; let endY = getRestLength(); 
@@ -163,7 +158,7 @@ const Rope = ({ onPull, theme }) => {
         const damping = 0.88; 
         
         const forceX = (50 - endX) * k;
-        const forceY = (restLength - endY) * k; // Pull to dynamic rest length
+        const forceY = (restLength - endY) * k;
         velocityX += forceX; velocityY += forceY;
         velocityY += 0.4; 
         velocityX *= damping; velocityY *= damping;
@@ -189,7 +184,6 @@ const Rope = ({ onPull, theme }) => {
        const rect = canvas.getBoundingClientRect();
        const x = clientX - rect.left;
        const y = clientY - rect.top;
-       // HITBOX: Upper 400px to account for mobile length
        if (y < 400) {
           isDragging = true;
           endX = x; endY = y;
@@ -213,12 +207,11 @@ const Rope = ({ onPull, theme }) => {
     const onMouseMove = (e) => handleMove(e.clientX, e.clientY);
     const onMouseUp = () => handleEnd();
     
-    // PREVENT DEFAULT ON TOUCH to stop refresh/scroll
     const onTouchStart = (e) => {
         handleStart(e.touches[0].clientX, e.touches[0].clientY);
     };
     const onTouchMove = (e) => {
-        e.preventDefault(); // STOP PULL TO REFRESH
+        e.preventDefault();
         handleMove(e.touches[0].clientX, e.touches[0].clientY);
     };
     const onTouchEnd = () => handleEnd();
@@ -245,7 +238,6 @@ const Rope = ({ onPull, theme }) => {
 }
 
 const Cursor = () => {
-  const x=useRef(0); const y=useRef(0);
   useEffect(()=>{
     const dot = document.getElementById('cursor-dot');
     const ring = document.getElementById('cursor-ring');
@@ -301,19 +293,19 @@ function App() {
         <Reveal>
           <div className="content-wrapper">
             <FloatAnim>
-              <img src={me} className="profile-img" alt="Jashandeep Singh" />
+              <img src={me} className="profile-img" alt="Chandra Prakash" />
             </FloatAnim>
-            <h1>Jashandeep Singh</h1>
+            <h1>Chandra Prakash</h1>
             <p style={{ color: 'var(--accent)', fontFamily: 'Cinzel', fontWeight: 'bold', letterSpacing: '4px', fontSize: '1.2rem', marginBottom:'30px' }}>
               FULL STACK ENGINEER
             </p>
             <p style={{maxWidth: '800px', margin: '0 auto'}}>
-              B.Tech Computer Science student at <strong>Lovely Professional University</strong>.
+              B.Tech Computer Science student at <strong>Lovely Professional University</strong> (Reg. No: <strong>12323757</strong>).
               Specializing in <strong>Full-Stack Development</strong>, <strong>AI</strong>, and <strong>Cloud Computing</strong>.
               I build scalable, high-performance digital systems with robust architecture.
             </p>
             <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', marginTop: '50px' }}>
-              <ThemedButton href="/resume.pdf" icon={Download}>Download CV</ThemedButton>
+              <ThemedButton href="#projects" icon={Code}>View Projects</ThemedButton>
               <ThemedButton href="#contact" icon={Mail}>Contact Me</ThemedButton>
             </div>
           </div>
@@ -348,7 +340,7 @@ function App() {
         </div>
       </section>
 
-      {/* 3. PROJECTS (UPDATED LINKS) */}
+      {/* 3. PROJECTS */}
       <section id="projects">
         <Reveal><h2>Featured Projects</h2></Reveal>
         <div className="content-wrapper">
@@ -371,7 +363,6 @@ function App() {
                 <div style={{marginBottom:'25px'}}>
                   <span className="tech-badge">React</span><span className="tech-badge">Stripe</span><span className="tech-badge">Commerce.js</span>
                 </div>
-                {/* CLEAN LINK */}
                 <ThemedButton href="https://vyom-clothing-system-qrdb.vercel.app/" icon={ExternalLink}>Visit Store</ThemedButton>
               </div>
             </div>
@@ -395,7 +386,6 @@ function App() {
                 <div style={{marginBottom:'25px'}}>
                   <span className="tech-badge">MERN Stack</span><span className="tech-badge">Node.js</span><span className="tech-badge">MongoDB</span>
                 </div>
-                {/* CLEAN LINK */}
                 <ThemedButton href="https://reading-tracker-system1-vkbm.vercel.app/" icon={ExternalLink}>Enter Library</ThemedButton>
               </div>
             </div>
@@ -406,7 +396,6 @@ function App() {
             <div className="project-row">
               <div className="project-visual">
                 <TiltCard>
-                  {/* Business Card Image */}
                   <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=800" className="project-img" alt="VizCard" />
                 </TiltCard>
               </div>
@@ -420,7 +409,6 @@ function App() {
                 <div style={{marginBottom:'25px'}}>
                   <span className="tech-badge">Canvas API</span><span className="tech-badge">React</span><span className="tech-badge">Vite</span>
                 </div>
-                {/* CLEAN LINK */}
                 <ThemedButton href="https://business-card-generator-mddw.vercel.app/" icon={ExternalLink}>Create Card</ThemedButton>
               </div>
             </div>
@@ -434,8 +422,8 @@ function App() {
         <Reveal><h2>Certifications</h2></Reveal>
         <div className="marquee-wrapper">
           <div className="marquee-track">
-             {[cert1, cert2, cert3, cert1, cert2, cert3].map((img, i) => (
-                <img key={i} src={img} className="cert-item" alt="Certificate" />
+             {[cert1, cert1, cert1, cert1].map((img, i) => (
+                <img key={i} src={img} className="cert-item" alt="NPTEL Certification - Privacy and Security in Online Social Media" />
              ))}
           </div>
         </div>
@@ -452,7 +440,7 @@ function App() {
               <p style={{ color:'var(--accent)', fontWeight:'bold' }}>2023 - Present</p>
               <h3>B.Tech Computer Science</h3>
               <p style={{ color:'var(--text-main)', fontWeight:'bold' }}>Lovely Professional University</p>
-              <p style={{ fontSize:'0.9rem' }}>CGPA: 6.8 | Punjab, India</p>
+              <p style={{ fontSize:'0.9rem' }}>Reg. No: 12323757 | Punjab, India</p>
             </div>
           </Reveal>
 
@@ -461,8 +449,8 @@ function App() {
               <div className="timeline-dot"></div>
               <p style={{ color:'var(--accent)', fontWeight:'bold' }}>2022 - 2023</p>
               <h3>Intermediate (12th)</h3>
-              <p style={{ color:'var(--text-main)', fontWeight:'bold' }}>Dr. Asanand Arya Model School</p>
-              <p style={{ fontSize:'0.9rem' }}>Percentage: 88.6% | Punjab, India</p>
+              <p style={{ color:'var(--text-main)', fontWeight:'bold' }}>Vivekanand Vidhya Mandir Senior Secondary School, Bidasar</p>
+              <p style={{ fontSize:'0.9rem' }}>Percentage: 70% | Rajasthan, India</p>
             </div>
           </Reveal>
 
@@ -471,8 +459,8 @@ function App() {
               <div className="timeline-dot"></div>
               <p style={{ color:'var(--accent)', fontWeight:'bold' }}>2020 - 2021</p>
               <h3>Matriculation (10th)</h3>
-              <p style={{ color:'var(--text-main)', fontWeight:'bold' }}>St. Joseph's Convent School</p>
-              <p style={{ fontSize:'0.9rem' }}>Percentage: 83.8% | Punjab, India</p>
+              <p style={{ color:'var(--text-main)', fontWeight:'bold' }}>Vivekanand Vidhya Mandir Senior Secondary School, Bidasar</p>
+              <p style={{ fontSize:'0.9rem' }}>Percentage: 88% | Rajasthan, India</p>
             </div>
           </Reveal>
 
@@ -487,16 +475,14 @@ function App() {
             I am always open to discussing new projects, creative ideas, or opportunities.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', alignItems: 'center', marginBottom: '50px', color: '#aaa' }}>
-             <p style={{display:'flex', gap:'10px'}}><Phone size={18}/> +91 62837-57858</p>
-             <p style={{display:'flex', gap:'10px'}}><MapPin size={18}/> Punjab, India</p>
+             <p style={{display:'flex', gap:'10px'}}><Mail size={18}/> chandraprakashswami69@gmail.com</p>
+             <p style={{display:'flex', gap:'10px'}}><MapPin size={18}/> Bidasar, Churu, Rajasthan 331501</p>
           </div>
           <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <ThemedButton href="mailto:Jashandeep20445@gmail.com" icon={Mail}>Email Me</ThemedButton>
-            <ThemedButton href="https://www.linkedin.com/in/jashan23" icon={Linkedin}>LinkedIn</ThemedButton>
-            <ThemedButton href="https://github.com/JashanLPU" icon={Github}>GitHub</ThemedButton>
+            <ThemedButton href="mailto:chandraprakashswami69@gmail.com" icon={Mail}>Email Me</ThemedButton>
           </div>
           <p style={{ marginTop: '120px', opacity: 0.4, fontSize: '0.9rem' }}>
-            © 2026 Jashandeep Singh. All Rights Reserved.
+            © 2026 Chandra Prakash. All Rights Reserved.
           </p>
         </Reveal>
       </section>
