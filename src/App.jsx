@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Sparkles, AdaptiveDpr } from "@react-three/drei";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
-import { Mail, Cloud, Shield, Terminal, Server, MapPin } from "lucide-react";
+import { Mail, ExternalLink, Cloud, Shield, Terminal, Database, MapPin } from "lucide-react";
 import './App.css';
 
 // Only keep cert1.jpg in your src/ folder (Chandra's NPTEL certificate)
@@ -87,32 +87,6 @@ const CloudAvatar = () => (
     {/* Outer Gold Border */}
     <circle cx="100" cy="100" r="97" fill="none" stroke="url(#goldRing)" strokeWidth="3" />
   </svg>
-);
-
-// --- BUILT-IN CLOUD ARCHITECTURE VISUALS (No external image URLs) ---
-const CloudProjectVisual = ({ title, subtitle }) => (
-  <div
-    className="project-img"
-    style={{
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      minHeight: "240px",
-      padding: "30px",
-      background: "radial-gradient(circle at top right, rgba(212, 175, 55, 0.16), rgba(15, 23, 42, 0.92))",
-      border: "1px solid rgba(212, 175, 55, 0.3)",
-      borderRadius: "14px",
-      textAlign: "center",
-      gap: "12px"
-    }}
-  >
-    <Cloud size={48} color="#d4af37" />
-    <span style={{ fontFamily: "Cinzel, serif", letterSpacing: "2px", fontSize: "1.05rem", color: "#f5d061", fontWeight: "bold" }}>
-      {title}
-    </span>
-    <span style={{ fontSize: "0.85rem", opacity: 0.75 }}>{subtitle}</span>
-  </div>
 );
 
 // --- COMPONENTS ---
@@ -410,94 +384,92 @@ function App() {
             </p>
             <p style={{maxWidth: '800px', margin: '0 auto'}}>
               B.Tech Computer Science student at <strong>Lovely Professional University</strong> (Reg. No: <strong>12323757</strong>).
-              Specializing in <strong>Cloud Computing</strong>, <strong>Cloud Infrastructure</strong>, and <strong>Network Security</strong>.
-              Focused on architecting scalable, resilient, and automated cloud environments.
+              Focusing on <strong>Cloud Computing</strong>, <strong>Cloud Hosting</strong>, and <strong>Online Privacy & Security</strong>.
+              Learning how modern applications are deployed, hosted, and managed on the cloud.
             </p>
             <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', marginTop: '50px', flexWrap: 'wrap' }}>
-              <ThemedButton href="#projects" icon={Cloud} newTab={false}>Cloud Projects</ThemedButton>
+              <ThemedButton href="#projects" icon={Cloud} newTab={false}>View Projects</ThemedButton>
               <ThemedButton href={gmailComposeUrl} icon={Mail}>Contact Me</ThemedButton>
             </div>
           </div>
         </Reveal>
       </section>
 
-      {/* 2. CLOUD SKILLS */}
+      {/* 2. EASY BASIC CLOUD SKILLS */}
       <section id="skills">
-        <Reveal><h2>Cloud & Technical Skills</h2></Reveal>
+        <Reveal><h2>Technical Skills</h2></Reveal>
         <div className="content-wrapper" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '40px' }}>
           
           <TiltCard className="skills-card">
-            <h3 style={{ display:'flex', gap:'10px' }}><Cloud/> Cloud Platforms</h3>
-            <p>AWS (EC2, S3, IAM, VPC), Microsoft Azure, Google Cloud</p>
+            <h3 style={{ display:'flex', gap:'10px' }}><Cloud/> Cloud Basics</h3>
+            <p>AWS Basics (EC2, S3), Cloud Hosting (Vercel), Virtualization</p>
           </TiltCard>
           
           <TiltCard className="skills-card">
-            <h3 style={{ display:'flex', gap:'10px' }}><Server/> Containers & DevOps</h3>
-            <p>Docker, Kubernetes, CI/CD Pipelines, GitHub Actions</p>
+            <h3 style={{ display:'flex', gap:'10px' }}><Terminal/> Operating Systems</h3>
+            <p>Linux Basics, Windows, Basic Command Line (CLI)</p>
           </TiltCard>
 
           <TiltCard className="skills-card">
-            <h3 style={{ display:'flex', gap:'10px' }}><Terminal/> Infrastructure & OS</h3>
-            <p>Linux Administration, Terraform, Virtualization, Bash Scripting</p>
+            <h3 style={{ display:'flex', gap:'10px' }}><Shield/> Networking & Security</h3>
+            <p>IP Addressing, DNS, HTTP/HTTPS, Data Privacy</p>
           </TiltCard>
 
           <TiltCard className="skills-card">
-            <h3 style={{ display:'flex', gap:'10px' }}><Shield/> Cloud Security & Networking</h3>
-            <p>TCP/IP, DNS, Load Balancing, IAM Policies, Cloud Security</p>
+            <h3 style={{ display:'flex', gap:'10px' }}><Database/> Databases & Tools</h3>
+            <p>MySQL, MongoDB, Git, GitHub</p>
           </TiltCard>
 
         </div>
       </section>
 
-      {/* 3. CLOUD PROJECTS (No external images or links) */}
+      {/* 3. PROJECTS (Vyom & Story Verse kept as-is) */}
       <section id="projects">
-        <Reveal><h2>Cloud Projects</h2></Reveal>
+        <Reveal><h2>Featured Projects</h2></Reveal>
         <div className="content-wrapper">
           
+          {/* Vyom */}
           <Reveal>
             <div className="project-row">
               <div className="project-visual">
                 <TiltCard>
-                  <CloudProjectVisual
-                    title="MULTI-AZ CLOUD VPC"
-                    subtitle="High Availability • Auto Scaling • Load Balancing"
-                  />
+                  <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800" className="project-img" alt="Vyom" />
                 </TiltCard>
               </div>
               <div className="project-info">
-                <h3>Highly Available Cloud VPC</h3>
-                <p style={{ fontWeight:'bold', color:'var(--text-main)', marginBottom:'10px' }}>Cloud Infrastructure Architecture</p>
+                <h3>Vyom Clothing</h3>
+                <p style={{ fontWeight:'bold', color:'var(--text-main)', marginBottom:'10px' }}>E-Commerce Store</p>
                 <p>
-                  Designed a fault-tolerant multi-AZ cloud network featuring public and private subnets, 
-                  auto-scaling compute instances, load balancing, and strict security group isolation.
+                  A premium fashion marketplace. Features dynamic cart management, 
+                  secure Stripe payments, and a seamless shopping experience using Commerce.js.
                 </p>
-                <div>
-                  <span className="tech-badge">AWS VPC</span><span className="tech-badge">EC2 Auto Scaling</span><span className="tech-badge">Load Balancer</span>
+                <div style={{marginBottom:'25px'}}>
+                  <span className="tech-badge">React</span><span className="tech-badge">Stripe</span><span className="tech-badge">Commerce.js</span>
                 </div>
+                <ThemedButton href="https://vyom-clothing-system-qrdb.vercel.app/" icon={ExternalLink}>Visit Store</ThemedButton>
               </div>
             </div>
           </Reveal>
 
+          {/* Story Verse */}
           <Reveal>
             <div className="project-row" style={{flexDirection: 'row-reverse'}}>
               <div className="project-visual">
                 <TiltCard>
-                  <CloudProjectVisual
-                    title="CONTAINERIZED PIPELINE"
-                    subtitle="Docker • Kubernetes • Automated Rollouts"
-                  />
+                  <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800" className="project-img" alt="Story Verse" />
                 </TiltCard>
               </div>
               <div className="project-info" style={{textAlign: 'right'}}>
-                <h3>Automated Container Pipeline</h3>
-                <p style={{ fontWeight:'bold', color:'var(--text-main)', marginBottom:'10px' }}>Cloud Native Deployment</p>
+                <h3>Story Verse</h3>
+                <p style={{ fontWeight:'bold', color:'var(--text-main)', marginBottom:'10px' }}>Digital Library</p>
                 <p>
-                  Built an automated CI/CD workflow that containerizes workloads with Docker 
-                  and orchestrates zero-downtime rolling deployments across cloud clusters.
+                  A digital sanctuary for book lovers. Users can browse, purchase, and read books online.
+                  Features tracking for reading progress and personal archives.
                 </p>
-                <div>
-                  <span className="tech-badge">Docker</span><span className="tech-badge">Kubernetes</span><span className="tech-badge">CI/CD</span>
+                <div style={{marginBottom:'25px'}}>
+                  <span className="tech-badge">MERN Stack</span><span className="tech-badge">Node.js</span><span className="tech-badge">MongoDB</span>
                 </div>
+                <ThemedButton href="https://reading-tracker-system1-vkbm.vercel.app/" icon={ExternalLink}>Enter Library</ThemedButton>
               </div>
             </div>
           </Reveal>
@@ -563,7 +535,7 @@ function App() {
         <Reveal>
           <h1>Contact Me</h1>
           <p>
-            Open to cloud engineering internships, infrastructure projects, and technical collaborations.
+            Open to cloud computing internships, projects, and learning opportunities.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', alignItems: 'center', marginBottom: '50px', color: '#aaa' }}>
              <p style={{display:'flex', gap:'10px'}}><Mail size={18}/> {emailAddress}</p>
