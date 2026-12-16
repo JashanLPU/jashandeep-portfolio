@@ -105,11 +105,12 @@ const Navbar = () => (
   </nav>
 );
 
-const ThemedButton = ({ href, children, icon: Icon, newTab = true }) => (
+const ThemedButton = ({ href, children, icon: Icon, newTab = true, onClick }) => (
   <motion.a 
     href={href} 
     target={newTab ? "_blank" : undefined}
     rel={newTab ? "noopener noreferrer" : undefined}
+    onClick={onClick}
     className="btn-themed"
     whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
@@ -340,6 +341,22 @@ function App() {
   const emailAddress = "chandraprakashswami69@gmail.com";
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`;
 
+  // Fixes blank page when Vite inlines resume.pdf as a base64 data: URL
+  const handleViewCv = (e) => {
+    if (typeof resumePdf === "string" && resumePdf.startsWith("data:")) {
+      e.preventDefault();
+      const base64Data = resumePdf.split(",")[1];
+      const byteCharacters = atob(base64Data);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const blob = new Blob([new Uint8Array(byteNumbers)], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
   const handleSwitch = () => {
     if (isTransitioning) return;
     setIsTransitioning(true);
@@ -389,7 +406,7 @@ function App() {
               Learning how modern applications are deployed, hosted, and managed on the cloud.
             </p>
             <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', marginTop: '50px', flexWrap: 'wrap' }}>
-              <ThemedButton href={resumePdf} icon={Download}>View CV</ThemedButton>
+              <ThemedButton href={resumePdf} icon={Download} onClick={handleViewCv}>View CV</ThemedButton>
               <ThemedButton href={gmailComposeUrl} icon={Mail}>Contact Me</ThemedButton>
             </div>
           </div>
@@ -424,7 +441,7 @@ function App() {
         </div>
       </section>
 
-      {/* 3. PROJECTS (Vyom & Story Verse kept as-is) */}
+      {/* 3. PROJECTS */}
       <section id="projects">
         <Reveal><h2>Featured Projects</h2></Reveal>
         <div className="content-wrapper">
